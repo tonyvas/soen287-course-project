@@ -12,10 +12,10 @@ router.use((req, res, next) => {
     next();
 })
 
-// Add JSON handler
-router.use(express.json());
+// First try controllers
+router.use('/', require('./mvc/controllers/web.controller'));
 
-// Serve public files from /public if available
+// Next, try serving files from /public
 router.use(express.static(PUBLIC_DIRPATH));
 
 // Serve 404 for everything else

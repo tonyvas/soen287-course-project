@@ -1,0 +1,14 @@
+<header>
+    <div>
+        <span><a href="/">Taskman</a></span>
+        <nav>
+            <a href="/" <% if (active == 'home') { %> class="selected" <% } %>>Home</a>
+            <span class="separator"></span>
+            <% if (data.loggedIn) { %>
+                <a href="/logout" <% if (active == 'logout') { %> class="selected" <% } %>>Logout</a>
+            <% } else { %>
+                <a href="/login" <% if (active == 'login') { %> class="selected" <% } %>>Login</a>
+            <% } %>
+        </nav>
+    </div>
+</header>

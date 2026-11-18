@@ -18,6 +18,7 @@
   },
   "homepage": "https://github.com/tonyvas/soen287-course-project#readme",
   "dependencies": {
+    "ejs": "^7.0.2",
     "express": "^5.3.0",
     "nodemon": "^3.1.14"
   }

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/login.css">
+
+    <title>Taskman - Login</title>
+</head>
+<body>
+    <%- include('partials/header', {active: 'login'}) %>
+    
+    <main>
+        <h1>Login</h1>
+
+        <section class="new_section">
+            <h2>New User</h2>
+
+            <form>
+                <div class="inputs">
+                    <label for="new_fname">First name</label>
+                    <input type="text" id="new_fname" required>
+                    
+                    <label for="new_lname">Last name</label>
+                    <input type="text" id="new_lname" required>
+                    
+                    <label for="new_email">Email</label>
+                    <input type="email" id="new_email" required>
+
+                    <label for="new_password1">Password</label>
+                    <input type="password" id="new_password1" required>
+    
+                    <label for="new_password2">Confirm password</label>
+                    <input type="password" id="new_password2" required>
+                </div>
+
+                <div class="actions">
+                    <input type="submit" value="Sign up">
+                </div>
+            </form>
+        </section>
+
+        <section class="old_section">
+            <h2>Existing User</h2>
+
+            <form>
+                <div class="inputs">
+                    <label for="old_email">Email</label>
+                    <input type="email" id="old_email" required>
+
+                    <label for="old_password">Password</label>
+                    <input type="password" id="old_password" required>
+                </div>
+
+                <div class="actions">
+                    <input type="submit" value="Sign in">
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>
