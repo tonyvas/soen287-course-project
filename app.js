@@ -19,7 +19,6 @@ app.use(cookieParser());
 
 // Add EJS
 app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'mvc', 'views'));
 
 // Use routes in router
 app.use(require('./router'));

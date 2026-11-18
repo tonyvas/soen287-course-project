@@ -9,9 +9,9 @@ router.use((req, res, next) => {
     next();
 })
 
-// Try controllers
-router.use('/', require('./mvc/controllers/web.controller'));
-router.use('/api', require('./mvc/controllers/api.controller'));
+// Use controllers
+router.use('/', require('./controllers/web.controller'));
+router.use('/api', require('./controllers/api.controller'));
 
 // Serve 404 for everything else
 router.use((req, res) => {

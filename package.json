@@ -4,7 +4,7 @@
   "description": "SOEN 287 Course Project",
   "main": "app.js",
   "scripts": {
-    "dev": "nodemon -i public/ app.js",
+    "dev": "nodemon -i ./public/ -i ./storage/data/ app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
