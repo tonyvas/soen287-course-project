@@ -3,8 +3,14 @@
         <span><a href="/">Taskman</a></span>
         <nav>
             <a href="/" <% if (active == 'home') { %> class="selected" <% } %>>Home</a>
+            
             <span class="separator"></span>
-            <% if (data.loggedIn) { %>
+
+            <% if (data.hasAuth) { %>
+                <a href="/dashboard" <% if (active == 'dashboard') { %> class="selected" <% } %>>Dashboard</a>
+                
+                <span class="separator"></span>
+
                 <a href="/logout" <% if (active == 'logout') { %> class="selected" <% } %>>Logout</a>
             <% } else { %>
                 <a href="/login" <% if (active == 'login') { %> class="selected" <% } %>>Login</a>

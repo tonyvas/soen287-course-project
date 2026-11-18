@@ -17,7 +17,7 @@
         <section class="new_section">
             <h2>New User</h2>
 
-            <form>
+            <form onsubmit="event.preventDefault(); onNewFormSubmit(this);">
                 <div class="inputs">
                     <label for="new_fname">First name</label>
                     <input type="text" id="new_fname" required>
@@ -29,7 +29,7 @@
                     <input type="email" id="new_email" required>
 
                     <label for="new_password1">Password</label>
-                    <input type="password" id="new_password1" required>
+                    <input type="password" minlength="8" maxlength="32" id="new_password1" required>
     
                     <label for="new_password2">Confirm password</label>
                     <input type="password" id="new_password2" required>
@@ -44,7 +44,7 @@
         <section class="old_section">
             <h2>Existing User</h2>
 
-            <form>
+            <form onsubmit="event.preventDefault(); onOldFormSubmit(this);">
                 <div class="inputs">
                     <label for="old_email">Email</label>
                     <input type="email" id="old_email" required>
@@ -61,5 +61,8 @@
     </main>
 
     <%- include('partials/footer') %>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/login.js"></script>
 </body>
 </html>

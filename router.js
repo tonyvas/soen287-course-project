@@ -1,8 +1,5 @@
-const path = require('path');
 const express = require('express');
 const router = express.Router();
-
-const PUBLIC_DIRPATH = path.join(__dirname, 'public');
 
 // Log all incoming requests
 router.use((req, res, next) => {
@@ -12,11 +9,9 @@ router.use((req, res, next) => {
     next();
 })
 
-// First try controllers
+// Try controllers
 router.use('/', require('./mvc/controllers/web.controller'));
-
-// Next, try serving files from /public
-router.use(express.static(PUBLIC_DIRPATH));
+router.use('/api', require('./mvc/controllers/api.controller'));
 
 // Serve 404 for everything else
 router.use((req, res) => {

@@ -2,6 +2,7 @@
 
 const http = require('http');
 const express = require('express');
+const cookieParser = require('cookie-parser');
 const path = require('path');
 
 const DEFAULT_PORT = 8080;
@@ -12,8 +13,9 @@ const port = process.env.PORT || DEFAULT_PORT;
 const app = express();
 const server = http.createServer(app);
 
-// Add JSON handler
+// Add JSON and cookie handlers
 app.use(express.json());
+app.use(cookieParser());
 
 // Add EJS
 app.set('view engine', 'ejs');
