@@ -12,15 +12,18 @@ class SessionController extends BaseController{
     }
 
     #toKey(sessionId){
+        // Convert ID to string
         return `${sessionId}`;
     }
 
     #fromKey(key){
+        // Parse string to int ID
         return Number.parseInt(key);
     }
 
     #toObject(session){
         return {
+            // Construct object that can be stored as JSON
             sessionId: session.getSessionId(),
             accountId: session.getAccountId(),
             token: session.getToken(),
@@ -29,6 +32,7 @@ class SessionController extends BaseController{
     }
 
     #fromObject({ sessionId, accountId, token, expires }){
+        // Create model instance from object
         return new Session(sessionId, accountId, token, expires);
     }
 
@@ -61,18 +65,21 @@ class SessionController extends BaseController{
         let sessionId, session;
 
         try {
+            // Try getting next ID
             sessionId = await this.#getNextSessionId();
         } catch (error) {
             throw new Error(`Failed to get next session ID: ${error.message}`);
         }
 
         try {
+            // Try creating model
             session = new Session(sessionId, accountId, token, expires);
         } catch (error) {
             throw new Error(`Failed to create session: ${error.message}`);
         }
 
         try {
+            // Try saving
             await this.saveSession(session);
         } catch (error) {
             throw new Error(`Failed to save session: ${error.message}`);
@@ -83,6 +90,7 @@ class SessionController extends BaseController{
     }
 
     async getSessionById(sessionId){
+        // Get object via key
         const key = this.#toKey(sessionId);
         const object = await super.getObject(key);
 
@@ -90,6 +98,7 @@ class SessionController extends BaseController{
             return null;
         }
 
+        // If found, return as model
         return this.#fromObject(object);
     }
 

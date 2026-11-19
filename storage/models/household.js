@@ -18,6 +18,7 @@ module.exports = class Household{
     }
 
     setHouseholdId(id){
+        // Allow null or int
         if (id !== null && !Number.isInteger(id)){
             throw new Error(`Invalid householdId: ${id}`);
         }
@@ -26,10 +27,12 @@ module.exports = class Household{
     }
 
     addAccountId(id){
+        // Allow int
         if (!Number.isInteger(id)){
             throw new Error(`Invalid accountId: ${id}`);
         }
 
+        // Check household doesn't already have this account
         if (this.#accountIds.indexOf(id) >= 0){
             throw new Error(`Invalid accountId, already exists: ${id}`);
         }
@@ -38,10 +41,12 @@ module.exports = class Household{
     }
 
     addTaskId(id){
+        // Allow int
         if (!Number.isInteger(id)){
             throw new Error(`Invalid taskId: ${id}`);
         }
 
+        // Make sure task isn't already in household
         if (this.#taskIds.indexOf(id) >= 0){
             throw new Error(`Invalid taskId, already exists: ${id}`);
         }
@@ -50,6 +55,7 @@ module.exports = class Household{
     }
 
     setName(name){
+        // Allow string
         if (typeof(name) != typeof('') || name.length == 0){
             throw new Error(`Invalid name: ${name}`);
         }

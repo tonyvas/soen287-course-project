@@ -12,6 +12,7 @@ module.exports = class Session{
     }
 
     setSessionId(sessionId){
+        // Allow null or int
         if (sessionId !== null && !Number.isInteger(sessionId)){
             throw new Error(`Invalid sessionId: ${sessionId}`);
         }
@@ -20,6 +21,7 @@ module.exports = class Session{
     }
 
     setAccountId(accountId){
+        // Allow int
         if (!Number.isInteger(accountId)){
             throw new Error(`Invalid accountId: ${accountId}`);
         }
@@ -28,6 +30,7 @@ module.exports = class Session{
     }
 
     setToken(token){
+        // Allow string
         if (typeof(token) != typeof('') || token.length == 0){
             throw new Error(`Invalid token: ${token}`);
         }
@@ -36,6 +39,7 @@ module.exports = class Session{
     }
 
     setExpires(expires){
+        // Allow int
         if (!Number.isInteger(expires)){
             throw new Error(`Invalid expires timestamp: ${expires}`);
         }

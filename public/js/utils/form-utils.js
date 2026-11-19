@@ -4,10 +4,12 @@ function setFormState(form, enabled){
     }
 }
 
+// Gray out form
 function disableForm(form){
     setFormState(form, false);
 }
 
+// Restore form
 function enableForm(form){
     setFormState(form, true);
 }

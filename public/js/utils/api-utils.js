@@ -1,18 +1,21 @@
 async function fetchAPI(method, uri, body=null){
+    // Request JSON
     const options = {
         method: method,
         headers: {'Content-Type': 'application/json'},
     }
 
     if (body !== null){
+        // Add body if provided
         options.body = JSON.stringify(body);
     }
 
+    // Send request
     const res = await fetch(uri, options);
-    
     return await res.json();
 }
 
+// Send GET request
 async function getAPI(uri){
     try {
         return fetchAPI('GET', uri);
@@ -21,6 +24,7 @@ async function getAPI(uri){
     }
 }
 
+// Send POST request
 async function postAPI(uri, body){
     try {
         return fetchAPI('POST', uri, body);
@@ -29,6 +33,7 @@ async function postAPI(uri, body){
     }
 }
 
+// Send PUT request
 async function putAPI(uri, body){
     try {
         return fetchAPI('PUT', uri, body);
@@ -37,6 +42,7 @@ async function putAPI(uri, body){
     }
 }
 
+// Send DELETE request
 async function deleteAPI(uri, body){
     try {
         return fetchAPI('DELETE', uri, body);

@@ -11,6 +11,7 @@ module.exports = class BaseController{
         this.#dataDirpath = path.join(DATA_ROOT_DIRPATH, name);
 
         try {
+            // Make storage directory if needed
             if (!fs.existsSync(this.#dataDirpath)){
                 fs.mkdirSync(this.#dataDirpath);
             }
@@ -42,9 +43,11 @@ module.exports = class BaseController{
     async #readObject(fpath){
         return new Promise((resolve, reject) => {
             if (!fs.existsSync(fpath)){
+                // If file doesn't exist
                 return resolve(null);
             }
 
+            // Try reading and parsing JSON
             fs.readFile(fpath, 'utf-8', (err, data) => {
                 if (err){
                     return reject(err);
@@ -57,6 +60,7 @@ module.exports = class BaseController{
 
     async #writeObject(fpath, object){
         return new Promise((resolve, reject) => {
+            // Try writing JSON
             fs.writeFile(fpath, JSON.stringify(object), 'utf-8', (err => {
                 if (err){
                     reject(err);
@@ -70,6 +74,7 @@ module.exports = class BaseController{
 
     async #unlinkObject(fpath){
         return new Promise((resolve, reject) => {
+            // Try deleting file
             fs.unlink(fpath, (err => {
                 if (err){
                     reject(err);

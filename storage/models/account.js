@@ -16,6 +16,7 @@ module.exports = class Account{
     }
 
     setAccountId(accountId){
+        // Allow null or int
         if (accountId !== null && !Number.isInteger(accountId)){
             throw new Error(`Invalid accountId: ${accountId}`);
         }
@@ -26,6 +27,7 @@ module.exports = class Account{
     setEmail(email){
         const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/gi;
 
+        // Allow string, test regex
         if (typeof(email) != typeof('') || !EMAIL_REGEX.test(email)){
             throw new Error(`Invalid email: ${email}`);
         }
@@ -34,6 +36,7 @@ module.exports = class Account{
     }
 
     setFirstName(fname){
+        // Allow string
         if (typeof(fname) != typeof('') || fname.length == 0){
             throw new Error(`Invalid first name: ${fname}`);
         }
@@ -42,6 +45,7 @@ module.exports = class Account{
     }
 
     setLastName(lname){
+        // Allow string
         if (typeof(lname) != typeof('') || lname.length == 0){
             throw new Error(`Invalid last name: ${lname}`);
         }
@@ -50,6 +54,7 @@ module.exports = class Account{
     }
 
     setPasswordSalt(salt){
+        // Allow string
         if (typeof(salt) != typeof('') || salt.length == 0){
             throw new Error(`Invalid password salt: ${salt}`);
         }
@@ -58,6 +63,7 @@ module.exports = class Account{
     }
 
     setPasswordHash(hash){
+        // Allow string
         if (typeof(hash) != typeof('') || hash.length == 0){
             throw new Error(`Invalid password hash: ${hash}`);
         }

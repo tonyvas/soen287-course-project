@@ -1,12 +1,14 @@
 const sessionController = require('../storage/controllers/SessionController');
 
 async function createSession(account){
+    // 1 hour
     const SESSION_DURATION = 3600 * 1000;
 
     const token = generateToken();
     const accountId = account.getAccountId();
     const expires = Date.now() + SESSION_DURATION;
 
+    // Start session for account
     return sessionController.createSession(accountId, token, expires);
 }
 
@@ -23,6 +25,7 @@ function generateToken(){
     const TOKEN_LENGTH = 64;
 
     let token = '';
+    // Pick 64 random chars
     for (let i = 0; i < TOKEN_LENGTH; i++){
         token += CHARS[Math.floor(Math.random() * CHARS.length)];
     }

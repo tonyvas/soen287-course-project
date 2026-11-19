@@ -5,9 +5,13 @@ const hashing = require('../utils/hashing');
 const AUTH_COOKIE_NAME = 'session';
 
 function validateAccountPassword(account, password){
+    // Add account's salt to input password
     const salted = password + account.getPasswordSalt();
+
+    // Hash the salted password
     const hashed = hashing.generateHash(salted);
 
+    // If hashes match, input password was correct
     return account.getPasswordHash() === hashed;
 }
 
@@ -23,6 +27,7 @@ function setAuthCookie(res, id, token, expires){
     const value = JSON.stringify({id, token});
     const options = { httpOnly: true, secure: false, expires: new Date(expires) }
 
+    // Write cookie
     res.cookie(AUTH_COOKIE_NAME, value, options);
 }
 
@@ -40,25 +45,30 @@ function deleteAuthCookie(res){
 }
 
 async function getSessionIfValid(req){
+    // Get cookie
     const cookie = getAuthCookie(req);
     if (!cookie){
         return null;
     }
 
+    // Get session
     const {id, token} = cookie;
     const session = await sessionService.getSessionById(id);
 
     if (!session){
+        // Can't find session
         console.log(`Client has invalid session ID: ${id}`);
         return null;
     }
     
     if (!validateSessionToken(session, token)){
+        // Bad token
         console.log(`Client has wrong token for session ID=${id}: ${token}`);
         return null;
     }
 
     if (!validateSessionNotExpired(session)){
+        // Session expired
         console.log(`Client has expired session with ID=${id}`);
         return null;
     }
