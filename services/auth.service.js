@@ -1,9 +1,13 @@
 const sessionService = require('./session.service');
+const hashing = require('../utils/hashing');
 
 const AUTH_COOKIE_NAME = 'session';
 
 function validateAccountPassword(account, password){
-    return account.getPassword() === password;
+    const salted = password + account.getPasswordSalt();
+    const hashed = hashing.generateHash(salted);
+
+    return account.getPasswordHash() === hashed;
 }
 
 function validateSessionToken(session, token){

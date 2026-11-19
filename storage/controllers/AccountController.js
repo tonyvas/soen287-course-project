@@ -25,12 +25,13 @@ class AccountController extends BaseController{
             email: account.getEmail(),
             fname: account.getFirstName(),
             lname: account.getLastName(),
-            password: account.getPassword(),
+            passwordSalt: account.getPasswordSalt(),
+            passwordHash: account.getPasswordHash(),
         }
     }
 
-    #fromObject({ accountId, email, fname, lname, password }){
-        return new Account(accountId, email, fname, lname, password);
+    #fromObject({ accountId, email, fname, lname, passwordSalt, passwordHash }){
+        return new Account(accountId, email, fname, lname, passwordSalt, passwordHash);
     }
 
     async #getNextAccountId(){
@@ -58,7 +59,7 @@ class AccountController extends BaseController{
         return maxId + 1;
     }
 
-    async createAccount(email, fname, lname, password){
+    async createAccount(email, fname, lname, passwordSalt, passwordHash){
         if (await this.getAccountByEmail(email)){
             // Make sure account with same email doesn't already exist
             throw new Error(`Account with email already exists!`);
@@ -73,7 +74,7 @@ class AccountController extends BaseController{
         }
 
         try {
-            account = new Account(accountId, email, fname, lname, password);
+            account = new Account(accountId, email, fname, lname, passwordSalt, passwordHash);
         } catch (error) {
             throw new Error(`Failed to create account: ${error.message}`);
         }

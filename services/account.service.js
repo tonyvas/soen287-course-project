@@ -1,7 +1,11 @@
 const accountController = require('../storage/controllers/AccountController');
+const hashing = require('../utils/hashing');
 
 async function createAccount(email, password, firstName, lastName){
-    return accountController.createAccount(email, firstName, lastName, password);
+    const salt = hashing.generateSalt();
+    const hash = hashing.generateHash(password + salt);
+
+    return accountController.createAccount(email, firstName, lastName, salt, hash);
 }
 
 async function getAccountById(id){

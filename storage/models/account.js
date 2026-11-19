@@ -3,14 +3,16 @@ module.exports = class Account{
     #email = null;
     #fname = null;
     #lname = null;
-    #password = null;
+    #passwordSalt = null;
+    #passwordHash = null;
 
-    constructor(accountId, email, fname, lname, password){
+    constructor(accountId, email, fname, lname, passwordSalt, passwordHash){
         this.setAccountId(accountId);
         this.setEmail(email);
         this.setFirstName(fname);
         this.setLastName(lname);
-        this.setPassword(password);
+        this.setPasswordSalt(passwordSalt);
+        this.setPasswordHash(passwordHash);
     }
 
     setAccountId(accountId){
@@ -47,12 +49,20 @@ module.exports = class Account{
         this.#lname = lname;
     }
 
-    setPassword(password){
-        if (typeof(password) != typeof('') || password.length == 0){
-            throw new Error(`Invalid password: ${password}`);
+    setPasswordSalt(salt){
+        if (typeof(salt) != typeof('') || salt.length == 0){
+            throw new Error(`Invalid password salt: ${salt}`);
         }
 
-        this.#password = password;
+        this.#passwordSalt = salt;
+    }
+
+    setPasswordHash(hash){
+        if (typeof(hash) != typeof('') || hash.length == 0){
+            throw new Error(`Invalid password hash: ${hash}`);
+        }
+
+        this.#passwordHash = hash;
     }
 
     getAccountId(){
@@ -71,11 +81,15 @@ module.exports = class Account{
         return this.#lname;
     }
 
-    getPassword(){
-        return this.#password;
+    getPasswordSalt(){
+        return this.#passwordSalt;
+    }
+
+    getPasswordHash(){
+        return this.#passwordHash;
     }
 
     toString(){
-        return `Account: { accountId: ${this.#accountId}, email: ${this.#email}, fname: ${this.#fname}, lname: ${this.#lname}, password: ${this.#password} }`;
+        return `Account: { accountId: ${this.#accountId}, email: ${this.#email}, fname: ${this.#fname}, lname: ${this.#lname}, passwordSalt: ${this.#passwordSalt}, passwordHash: ${this.#passwordHash} }`;
     }
 }
