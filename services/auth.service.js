@@ -1,35 +1,6 @@
-const accountController = require('../storage/controllers/AccountController');
-const sessionController = require('../storage/controllers/SessionController');
+const sessionService = require('./session.service');
 
-async function getAccountByEmail(email){
-    return accountController.getAccountByEmail(email);
-}
-
-async function getAccountById(id){
-    return accountController.getAccountById(id);
-}
-
-async function getSessionById(id){
-    return sessionController.getSessionById(id);
-}
-
-async function createAccount(email, password, firstName, lastName){
-    return accountController.createAccount(email, firstName, lastName, password);
-}
-
-async function createSession(account){
-    const SESSION_DURATION = 3600 * 1000;
-
-    const token = generateToken();
-    const accountId = account.getAccountId();
-    const expires = Date.now() + SESSION_DURATION;
-
-    return sessionController.createSession(accountId, token, expires);
-}
-
-async function deleteSession(session){
-    return sessionController.deleteSession(session);
-}
+const AUTH_COOKIE_NAME = 'session';
 
 function validateAccountPassword(account, password){
     return account.getPassword() === password;
@@ -43,20 +14,54 @@ function validateSessionNotExpired(session){
     return Date.now() < session.getExpires();
 }
 
-function generateToken(){
-    const CHARS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
-    const TOKEN_LENGTH = 64;
+function setAuthCookie(res, id, token, expires){
+    const value = JSON.stringify({id, token});
+    const options = { httpOnly: true, secure: false, expires: new Date(expires) }
 
-    let token = '';
-    for (let i = 0; i < TOKEN_LENGTH; i++){
-        token += CHARS[Math.floor(Math.random() * CHARS.length)];
+    res.cookie(AUTH_COOKIE_NAME, value, options);
+}
+
+function getAuthCookie(req){
+    if (!(AUTH_COOKIE_NAME in req.cookies)){
+        return null;
     }
 
-    return token;
+    const cookie = req.cookies[AUTH_COOKIE_NAME];
+    return JSON.parse(cookie);
+}
+
+function deleteAuthCookie(res){
+    res.clearCookie(AUTH_COOKIE_NAME);
+}
+
+async function getSessionIfValid(req){
+    const cookie = getAuthCookie(req);
+    if (!cookie){
+        return null;
+    }
+
+    const {id, token} = cookie;
+    const session = await sessionService.getSessionById(id);
+
+    if (!session){
+        console.log(`Client has invalid session ID: ${id}`);
+        return null;
+    }
+    
+    if (!validateSessionToken(session, token)){
+        console.log(`Client has wrong token for session ID=${id}: ${token}`);
+        return null;
+    }
+
+    if (!validateSessionNotExpired(session)){
+        console.log(`Client has expired session with ID=${id}`);
+        return null;
+    }
+
+    return session;
 }
 
 module.exports = {
-    getAccountByEmail, getAccountById, getSessionById,
-    createAccount, createSession, deleteSession,
-    validateAccountPassword, validateSessionToken, validateSessionNotExpired
+    validateAccountPassword, validateSessionToken, validateSessionNotExpired,
+    getAuthCookie, setAuthCookie, deleteAuthCookie, getSessionIfValid
 }

@@ -1,84 +1,76 @@
 const express = require('express');
-const path = require('path');
 
-const authService = require('../services/auth.service');
-const { getAuthCookie } = require('../utils/authCookieUtils');
-
-const PUBLIC_DIRPATH = path.join(__dirname, '..', 'public');
+const HTTPErrors = require('../errors/http-errors');
 
 const router = express.Router();
 
-async function isAuthenticated(req){
-    const cookie = getAuthCookie(req);
-    if (!cookie){
-        return false;
-    }
-
-    const {id, token} = cookie;
-
-    const session = await authService.getSessionById(id);
-    if (!session){
-        console.log(`Client has invalid session ID: ${id}`);
-        return false;
-    }
-    
-    if (!authService.validateSessionToken(session, token)){
-        console.log(`Client has wrong token for session ID=${id}: ${token}`);
-        return false;
-    }
-
-    if (!authService.validateSessionNotExpired(session)){
-        console.log(`Client has expired session with ID=${id}`);
-        return false;
-    }
-
-    return true;
+function isAuthenticated(req){
+    return req.locals && req.locals.session;
 }
 
-function renderError(res, code, title, message){
-    const data = {code, title, message};
-    return res.status(code).render('error.ejs', {data});
+function ensureAuthenticated(req){
+    if (!isAuthenticated(req)){
+        throw new HTTPErrors.UnauthorizedError(`You do not have access to ${req.url}`);
+    }
 }
 
 router.get('/', async (req, res) => {
-    const hasAuth = await isAuthenticated(req);
-    const data = { hasAuth }
+    const data = { hasAuth: isAuthenticated(req) };
 
     res.render('home.ejs', {data})
 });
 
+router.get('/about', async (req, res) => {
+    const data = { hasAuth: isAuthenticated(req) };
+
+    res.render('about.ejs', {data})
+});
+
 router.get('/login', async (req, res) => {
-    const hasAuth = await isAuthenticated(req);
-    const data = { hasAuth }
+    const data = { hasAuth: isAuthenticated(req) };
 
     res.render('login.ejs', {data})
 });
 
 router.get('/logout', async (req, res) => {
-    const hasAuth = await isAuthenticated(req);
-    const data = { hasAuth }
+    const data = { hasAuth: isAuthenticated(req) };
 
     res.render('logout.ejs', {data})
 });
 
-router.get('/dashboard', async (req, res) => {
-    const hasAuth = await isAuthenticated(req);
-    if (!hasAuth){
-        return renderError(res, 403, 'Forbidden', `You do not have access to ${req.url}!`);
-    }
-    
-    const data = { hasAuth }
+router.get('/account', async (req, res) => {
+    ensureAuthenticated(req);
+    const data = { hasAuth: true };
+
+    res.render('account.ejs', {data})
+})
+
+router.get('/households', async (req, res) => {
+    ensureAuthenticated(req);
+    const data = { hasAuth: true };
 
     res.render('dashboard.ejs', {data})
-});
+})
 
-// Try serving files from /public
-router.use(express.static(PUBLIC_DIRPATH));
+router.get('/household/:id', async (req, res) => {
+    ensureAuthenticated(req);
+    const data = { hasAuth: true };
 
-// Otherwise handle default
-// Return 404 page
-router.get('/*default', (req, res) => {
-    return renderError(res, 404, 'Not Found', `The resource at ${req.url} could not be found!`);
+    res.render('household.ejs', {data})
+})
+
+router.get('/household/:id/settings', async (req, res) => {
+    ensureAuthenticated(req);
+    const data = { hasAuth: true };
+
+    res.render('household-settings.ejs', {data})
+})
+
+router.get('/task', async (req, res) => {
+    ensureAuthenticated(req);
+    const data = { hasAuth: true };
+
+    res.render('task.ejs', {data})
 })
 
 module.exports = router;

@@ -1,17 +1,15 @@
+const REDIRECT_PATH = '/';
+
 function logout(){
-    postAPI('/api/sign-out', {}).catch(err => {
-        console.error(err);
-        alert('Failed to sign out: API error!');
-    }).then(res => {
-        if (res.success){
-            window.location = '/';
+    postAPI('/api/sign-out', {}).then(({success, data}) => {
+        if (success){
+            window.location = REDIRECT_PATH;
+        }
+        else{
+            alert(`Failed to sign out: ${data.message}`);
         }
     }).catch(err => {
         console.error(err);
-        alert(`Failed to sign out!`);
+        alert(`Error: ${err.message}`);
     })
-}
-
-document.body.onload = () => {
-    logout();
 }

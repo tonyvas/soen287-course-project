@@ -1,3 +1,5 @@
+const REDIRECT_PATH = '/households';
+
 function setFormState(form, enabled){
     for (let input of form.getElementsByTagName('input')){
         input.disabled = !enabled;
@@ -32,16 +34,16 @@ function onNewFormSubmit(form){
         last_name: lname
     };
 
-    postAPI('/api/sign-up', body).catch(err => {
-        console.error(err);
-        alert('Failed to sign up: API error!');
-    }).then(res => {
-        if (res.success){
-            window.location = '/dashboard';
+    postAPI('/api/sign-up', body).then(({success, data}) => {
+        if (success){
+            window.location = REDIRECT_PATH;
+        }
+        else{
+            alert(`Failed to sign up: ${data.message}`);
         }
     }).catch(err => {
         console.error(err);
-        alert(`Failed to sign up!`);
+        alert(`Error: ${err.message}`);
     }).finally(() => {
         enableForm(form);
     })
@@ -55,16 +57,16 @@ function onOldFormSubmit(form){
 
     const body = { email, password };
     
-    postAPI('/api/sign-in', body).catch(err => {
-        console.error(err);
-        alert('Failed to sign in: API error!');
-    }).then(res => {
-        if (res.success){
-            window.location = '/dashboard';
+    postAPI('/api/sign-in', body).then(({success, data}) => {
+        if (success){
+            window.location = REDIRECT_PATH;
+        }
+        else{
+            alert(`Failed to sign in: ${data.message}`);
         }
     }).catch(err => {
         console.error(err);
-        alert(`Failed to sign in!`);
+        alert(`Error: ${err.message}`);
     }).finally(() => {
         enableForm(form);
     })
