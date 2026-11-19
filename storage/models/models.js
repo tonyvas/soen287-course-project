@@ -1,4 +1,5 @@
 module.exports = {
     Account: require('./account'),
-    Session: require('./session')
+    Session: require('./session'),
+    Household: require('./household'),
 }

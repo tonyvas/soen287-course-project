@@ -1,8 +1,11 @@
-async function fetchAPI(method, uri, body){
+async function fetchAPI(method, uri, body=null){
     const options = {
         method: method,
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify(body)
+    }
+
+    if (body !== null){
+        options.body = JSON.stringify(body);
     }
 
     const res = await fetch(uri, options);
@@ -12,7 +15,7 @@ async function fetchAPI(method, uri, body){
 
 async function getAPI(uri){
     try {
-        return fetchAPI('GET', uri, {});
+        return fetchAPI('GET', uri);
     } catch (error) {
         throw new Error(`Failed to GET API: ${error.message}`);
     }
@@ -40,4 +43,11 @@ async function deleteAPI(uri, body){
     } catch (error) {
         throw new Error(`Failed to DELETE API: ${error.message}`);
     }
+}
+
+function createElement(tagName, onCreate){
+    const elem = document.createElement(tagName);
+    onCreate(elem);
+
+    return elem;
 }

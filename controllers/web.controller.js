@@ -1,11 +1,12 @@
 const express = require('express');
 
 const HTTPErrors = require('../errors/http-errors');
+const householdService = require('../services/household.service');
 
 const router = express.Router();
 
 function isAuthenticated(req){
-    return req.locals && req.locals.session;
+    return req.locals && req.locals.session && req.locals.account;;
 }
 
 function ensureAuthenticated(req){
@@ -40,7 +41,7 @@ router.get('/logout', async (req, res) => {
 
 router.get('/account', async (req, res) => {
     ensureAuthenticated(req);
-    const data = { hasAuth: true };
+    const data = { hasAuth: true, account: req.locals.account };
 
     res.render('account.ejs', {data})
 })
@@ -52,14 +53,25 @@ router.get('/households', async (req, res) => {
     res.render('dashboard.ejs', {data})
 })
 
-router.get('/household/:id', async (req, res) => {
+router.get('/households/:id', async (req, res) => {
     ensureAuthenticated(req);
-    const data = { hasAuth: true };
+
+    const household = await householdService.getHouseholdById(req.params.id);
+    if (!household){
+        throw new HTTPErrors.NotFoundError(`Could not find household with ID: ${req.params.id}`);
+    }
+
+    const account = req.locals.account;
+    if (household.getAccountIds().indexOf(account.getAccountId()) < 0){
+        throw new HTTPErrors.UnauthorizedError(`You do not have access to household with ID: ${req.params.id}`);
+    }
+
+    const data = { hasAuth: true, household };
 
     res.render('household.ejs', {data})
 })
 
-router.get('/household/:id/settings', async (req, res) => {
+router.get('/households/:id/settings', async (req, res) => {
     ensureAuthenticated(req);
     const data = { hasAuth: true };
 

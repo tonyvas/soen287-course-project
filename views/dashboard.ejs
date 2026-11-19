@@ -13,8 +13,46 @@
     
     <main>
         <h1>Dashboard</h1>
+
+        <section id="new_section">
+            <h2>Make a Household</h2>
+
+            <form onsubmit="event.preventDefault(); onNewFormSubmit(this);">
+                <label for="new_name" id="new_label">Household Name</label>
+                <input type="text" id="new_name" minlength="4" required>
+
+                <input type="submit" id="new_button" value="Create">
+            </form>
+        </section>
+
+        <section id="old_section">
+            <h2>Households</h2>
+
+            <table>
+                <colgroup>
+                    <col id="id_col">
+                    <col id="name_col">
+                    <col id="actions_col">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="households_tbody">
+
+                </tbody>
+            </table>
+        </section>
     </main>
 
     <%- include('partials/footer') %>
+
+    <script src="/js/utils/api-utils.js"></script>
+    <script src="/js/utils/form-utils.js"></script>
+    <script src="/js/utils/elem-utils.js"></script>
+    <script src="/js/dashboard.js"></script>
 </body>
 </html>

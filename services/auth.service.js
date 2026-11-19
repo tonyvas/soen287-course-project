@@ -1,4 +1,5 @@
 const sessionService = require('./session.service');
+const accountService = require('./account.service');
 const hashing = require('../utils/hashing');
 
 const AUTH_COOKIE_NAME = 'session';
@@ -65,7 +66,13 @@ async function getSessionIfValid(req){
     return session;
 }
 
+async function getAccountBySession(session){
+    const accountId = session.getAccountId();
+    return accountService.getAccountById(accountId);
+}
+
 module.exports = {
     validateAccountPassword, validateSessionToken, validateSessionNotExpired,
-    getAuthCookie, setAuthCookie, deleteAuthCookie, getSessionIfValid
+    getAuthCookie, setAuthCookie, deleteAuthCookie,
+    getSessionIfValid, getAccountBySession
 }

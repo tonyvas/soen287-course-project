@@ -5,6 +5,7 @@ const HTTPErrors = require('../errors/http-errors');
 const authService = require('../services/auth.service');
 const accountService = require('../services/account.service');
 const sessionService = require('../services/session.service');
+const householdService = require('../services/household.service');
 
 function sendResponse(res, data, status=200, success=null){
     if (success === null){
@@ -16,7 +17,7 @@ function sendResponse(res, data, status=200, success=null){
 }
 
 function isAuthenticated(req){
-    return req.locals && req.locals.session;
+    return req.locals && req.locals.session && req.locals.account;
 }
 
 function ensureAuthenticated(req){
@@ -77,6 +78,43 @@ router.post('/sign-out', async (req, res) => {
         authService.deleteAuthCookie(res);
     }
     
+    return sendResponse(res, null);
+});
+
+router.get('/households', async (req, res) => {
+    ensureAuthenticated(req);
+
+    const account = req.locals.account;
+    const households = await householdService.getHouseholdsByAccount(account);
+
+    const clientObjects = households.map(h => h.toClientObject());
+    return sendResponse(res, {households: clientObjects});
+});
+
+router.post('/households', async (req, res) => {
+    ensureAuthenticated(req);
+
+    const account = req.locals.account;
+    const body = req.body;
+
+    const name = body['name'];
+    const household = await householdService.createHousehold(account, name);
+    
+    return sendResponse(res, {household: household.toClientObject()});
+});
+
+router.delete('/households', async (req, res) => {
+    ensureAuthenticated(req);
+
+    const account = req.locals.account;
+    const householdId = req.body['householdId'];
+
+    const household = await householdService.getHouseholdById(householdId);
+    if (household.getAccountIds().indexOf(account.getAccountId()) < 0){
+        throw new HTTPErrors.UnauthorizedError(`You do not have access to household ${householdId}!`);
+    }
+
+    await householdService.deleteHousehold(household);
     return sendResponse(res, null);
 });
 
