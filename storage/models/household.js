@@ -40,6 +40,15 @@ module.exports = class Household{
         this.#accountIds.push(id);
     }
 
+    removeAccountId(id){
+        const i = this.#accountIds.indexOf(id);
+        if (i < 0){
+            throw new Error(`Account ID=${id} is not part of household ${this.getHouseholdId()}`);
+        }
+
+        this.#accountIds.splice(i, 1);
+    }
+
     addTaskId(id){
         // Allow int
         if (!Number.isInteger(id)){

@@ -98,4 +98,13 @@ module.exports = class Account{
     toString(){
         return `Account: { accountId: ${this.#accountId}, email: ${this.#email}, fname: ${this.#fname}, lname: ${this.#lname}, passwordSalt: ${this.#passwordSalt}, passwordHash: ${this.#passwordHash} }`;
     }
+
+    toClientObject(){
+        return {
+            accountId: this.getAccountId(),
+            fname: this.getFirstName(),
+            lname: this.getLastName(),
+            email: this.getEmail(),
+        }
+    }
 }

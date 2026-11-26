@@ -1,4 +1,5 @@
 const householdController = require('../storage/controllers/HouseholdController');
+const accountService = require('./account.service');
 
 async function getHouseholdsByAccount(account){
     const households = [];
@@ -30,6 +31,23 @@ async function deleteHousehold(household){
     householdController.deleteHousehold(household);
 }
 
+async function getHouseholdMembers(household){
+    return Promise.all(household.getAccountIds().map(id => accountService.getAccountById(id)));
+}
+
+async function addHouseholdMember(household, account){
+    household.addAccountId(account.getAccountId());
+
+    return await householdController.saveHousehold(household);
+}
+
+async function removeHouseholdMemberById(household, accountId){
+    household.removeAccountId(accountId);
+
+    return await householdController.saveHousehold(household);
+}
+
 module.exports = {
-    getHouseholdsByAccount, getHouseholdById, createHousehold, deleteHousehold
+    getHouseholdsByAccount, getHouseholdById, createHousehold, deleteHousehold,
+    getHouseholdMembers, addHouseholdMember, removeHouseholdMemberById
 }

@@ -27,10 +27,8 @@ function onNewFormSubmit(form){
 }
 
 function deleteHousehold(id, tr){
-    const body = { householdId: id };
-    
     // Send API request
-    deleteAPI('/api/households', body).then(({success, data}) => {
+    deleteAPI(`/api/households/${id}`, {}).then(({success, data}) => {
         if (success){
             // Remove row from table
             tr.parentElement.removeChild(tr);

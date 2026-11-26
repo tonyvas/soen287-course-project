@@ -126,12 +126,12 @@ router.post('/households', async (req, res) => {
 
 // Delete households
 // Requires auth
-router.delete('/households', async (req, res) => {
+router.delete('/households/:id', async (req, res) => {
     ensureAuthenticated(req);
 
     // Get data
     const account = req.locals.account;
-    const householdId = req.body['householdId'];
+    const householdId = Number.parseInt(req.params.id);
 
     // Get household, make sure user has access to it
     const household = await householdService.getHouseholdById(householdId);
@@ -142,6 +142,84 @@ router.delete('/households', async (req, res) => {
     // Delete household
     await householdService.deleteHousehold(household);
     return sendResponse(res, null);
+});
+
+// Get list of members in household
+// Requires auth
+router.get('/households/:hid/members', async (req, res) => {
+    ensureAuthenticated(req);
+
+    // Get data
+    const account = req.locals.account;
+    const householdId = Number.parseInt(req.params.hid);
+
+    // Get household, make sure user has access to it
+    const household = await householdService.getHouseholdById(householdId);
+    if (household.getAccountIds().indexOf(account.getAccountId()) < 0){
+        throw new HTTPErrors.UnauthorizedError(`You do not have access to household ${householdId}!`);
+    }
+
+    const accounts = await householdService.getHouseholdMembers(household);
+    return sendResponse(res, {
+        members: accounts.map(account => account.toClientObject())
+    });
+});
+
+// Add member to household
+// Requires auth
+router.post('/households/:hid/members', async (req, res) => {
+    ensureAuthenticated(req);
+
+    // Get data
+    const account = req.locals.account;
+    const householdId = Number.parseInt(req.params.hid);
+    const email = req.body['email'];
+
+    // Get household, make sure user has access to it
+    const household = await householdService.getHouseholdById(householdId);
+    if (household.getAccountIds().indexOf(account.getAccountId()) < 0){
+        throw new HTTPErrors.UnauthorizedError(`You do not have access to household ${householdId}!`);
+    }
+
+    const newAccount = await accountService.getAccountByEmail(email);
+    if (!newAccount){
+        throw new HTTPErrors.NotFoundError(`Could not find account with email ${email}!`);
+    }
+
+    await householdService.addHouseholdMember(household, newAccount);
+
+    return sendResponse(res, {member: newAccount.toClientObject()});
+});
+
+// Remove member from household
+// Requires auth
+router.delete('/households/:hid/members/:aid', async (req, res) => {
+    ensureAuthenticated(req);
+
+    // Get data
+    const account = req.locals.account;
+    const householdId = Number.parseInt(req.params.hid);
+    const accountId = Number.parseInt(req.params.aid);
+
+    // Get household, make sure user has access to it
+    const household = await householdService.getHouseholdById(householdId);
+    if (household.getAccountIds().indexOf(account.getAccountId()) < 0){
+        throw new HTTPErrors.UnauthorizedError(`You do not have access to household ${householdId}!`);
+    }
+
+    // Make sure account is actually part of household
+    if (household.getAccountIds().indexOf(accountId) < 0){
+        throw new HTTPErrors.BadRequestError(`Account is not part of household!`);
+    }
+
+    // Prevent user from removing last member (themselves)
+    if (household.getAccountIds().length == 1){
+        throw new HTTPErrors.BadRequestError(`Cannot remove the only remaining member!`);
+    }
+
+    await householdService.removeHouseholdMemberById(household, accountId);
+
+    return sendResponse(res, {});
 });
 
 module.exports = router;

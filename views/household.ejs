@@ -15,13 +15,54 @@
         <h1>Household Page</h1>
 
         <div id="content">
-            <section>
-                <h2>Stuff Goes Here</h2>
-                <p>stuff</p>
+            <section id="task_section">
+                <h2>Tasks</h2>
+    
+                
+            </section>
+    
+            <section id="member_section">
+                <h2>Members</h2>
+    
+                <table>
+                    <colgroup>
+                        <col class="id_col">
+                        <col class="email_col">
+                        <col class="name_col">
+                        <col class="actions_col">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Email</th>
+                            <th>Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="members_tbody">
+    
+                    </tbody>
+                </table>
+
+                <form onsubmit="event.preventDefault(); onAddMemberFormSubmit(this);">
+                    <label for="email_input" id="email_label">Email</label>
+                    <input type="email" id="email_input" placeholder="Email" required>
+    
+                    <input type="submit" id="add_button" value="Add">
+                </form>
             </section>
         </div>
     </main>
 
     <%- include('partials/footer') %>
+
+    <script>
+        const HOUSEHOLD_ID = <%= data.household.getHouseholdId(); %>
+    </script>
+
+    <script src="/js/utils/api-utils.js"></script>
+    <script src="/js/utils/form-utils.js"></script>
+    <script src="/js/utils/elem-utils.js"></script>
+    <script src="/js/household.js"></script>
 </body>
 </html>
