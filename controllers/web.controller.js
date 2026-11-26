@@ -82,20 +82,4 @@ router.get('/households/:id', async (req, res) => {
     res.render('household.ejs', {data})
 })
 
-// Household settings page, requires auth
-router.get('/households/:id/settings', async (req, res) => {
-    ensureAuthenticated(req);
-    const data = { hasAuth: true };
-
-    res.render('household-settings.ejs', {data})
-})
-
-// Task page, requires auth
-router.get('/task', async (req, res) => {
-    ensureAuthenticated(req);
-    const data = { hasAuth: true };
-
-    res.render('task.ejs', {data})
-})
-
 module.exports = router;

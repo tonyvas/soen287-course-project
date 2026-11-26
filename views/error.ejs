@@ -12,8 +12,14 @@
     <%- include('partials/header', {active: 'error'}) %>
     
     <main>
-        <h1>Error <%= data.code %>: <%= data.title %></h1>
-        <h2><%= data.message %></h2>
+        <h1>Error <%= data.code %></h1>
+
+        <div id="content">
+            <section>
+                <h2><%= data.title %></h2>
+                <p><%= data.message %></p>
+            </section>
+        </div>
     </main>
 
     <%- include('partials/footer') %>

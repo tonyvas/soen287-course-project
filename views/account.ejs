@@ -14,34 +14,36 @@
     <main>
         <h1>My Account</h1>
 
-        <section id="details_section">
-            <h2>Details</h2>
-
-            <table>
-                <colgroup>
-                    <col id="id_col">
-                    <col id="email_col">
-                    <col id="fname_col">
-                    <col id="lname_col">
-                </colgroup>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Email</th>
-                        <th>First Name</th>
-                        <th>Last Name</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><%= data.account.getAccountId() %></td>
-                        <td><%= data.account.getEmail() %></td>
-                        <td><%= data.account.getFirstName() %></td>
-                        <td><%= data.account.getLastName() %></td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+        <div id="content">
+            <section id="details_section">
+                <h2>Details</h2>
+    
+                <table>
+                    <colgroup>
+                        <col id="id_col">
+                        <col id="email_col">
+                        <col id="fname_col">
+                        <col id="lname_col">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Email</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><%= data.account.getAccountId() %></td>
+                            <td><%= data.account.getEmail() %></td>
+                            <td><%= data.account.getFirstName() %></td>
+                            <td><%= data.account.getLastName() %></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
     </main>
 
     <%- include('partials/footer') %>
