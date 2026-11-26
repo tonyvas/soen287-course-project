@@ -1,4 +1,6 @@
-module.exports = class Account{
+const BaseModel = require('./baseModel');
+
+module.exports = class Account extends BaseModel{
     #accountId = null;
     #email = null;
     #fname = null;
@@ -7,6 +9,8 @@ module.exports = class Account{
     #passwordHash = null;
 
     constructor(accountId, email, fname, lname, passwordSalt, passwordHash){
+        super();
+        
         this.setAccountId(accountId);
         this.setEmail(email);
         this.setFirstName(fname);
@@ -16,8 +20,7 @@ module.exports = class Account{
     }
 
     setAccountId(accountId){
-        // Allow null or int
-        if (accountId !== null && !Number.isInteger(accountId)){
+        if (!this.validateIntOrNull(accountId)){
             throw new Error(`Invalid accountId: ${accountId}`);
         }
         
@@ -25,10 +28,7 @@ module.exports = class Account{
     }
 
     setEmail(email){
-        const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/gi;
-
-        // Allow string, test regex
-        if (typeof(email) != typeof('') || !EMAIL_REGEX.test(email)){
+        if (!this.validateEmail(email)){
             throw new Error(`Invalid email: ${email}`);
         }
 
@@ -36,8 +36,7 @@ module.exports = class Account{
     }
 
     setFirstName(fname){
-        // Allow string
-        if (typeof(fname) != typeof('') || fname.length == 0){
+        if (!this.validateString(fname)){
             throw new Error(`Invalid first name: ${fname}`);
         }
 
@@ -45,8 +44,7 @@ module.exports = class Account{
     }
 
     setLastName(lname){
-        // Allow string
-        if (typeof(lname) != typeof('') || lname.length == 0){
+        if (!this.validateString(lname)){
             throw new Error(`Invalid last name: ${lname}`);
         }
 
@@ -54,8 +52,7 @@ module.exports = class Account{
     }
 
     setPasswordSalt(salt){
-        // Allow string
-        if (typeof(salt) != typeof('') || salt.length == 0){
+        if (!this.validateString(salt)){
             throw new Error(`Invalid password salt: ${salt}`);
         }
 
@@ -63,8 +60,7 @@ module.exports = class Account{
     }
 
     setPasswordHash(hash){
-        // Allow string
-        if (typeof(hash) != typeof('') || hash.length == 0){
+        if (!this.validateString(hash)){
             throw new Error(`Invalid password hash: ${hash}`);
         }
 
@@ -96,7 +92,14 @@ module.exports = class Account{
     }
 
     toString(){
-        return `Account: { accountId: ${this.#accountId}, email: ${this.#email}, fname: ${this.#fname}, lname: ${this.#lname}, passwordSalt: ${this.#passwordSalt}, passwordHash: ${this.#passwordHash} }`;
+        const pairs = [
+            `accountId: ${this.#accountId}`,
+            `fname: ${this.#fname}`,
+            `lname: ${this.#lname}`,
+            `email: ${this.#email}`
+        ]
+
+        return `Account: { ${pairs.join(', ')} }`;
     }
 
     toClientObject(){

@@ -1,10 +1,14 @@
-module.exports = class Session{
+const BaseModel = require('./baseModel');
+
+module.exports = class Session extends BaseModel{
     #sessionId = null;
     #accountId = null;
     #token = null;
     #expires = null;
 
     constructor(sessionId, accountId, token, expires){
+        super();
+        
         this.setSessionId(sessionId);
         this.setAccountId(accountId);
         this.setToken(token);
@@ -12,8 +16,7 @@ module.exports = class Session{
     }
 
     setSessionId(sessionId){
-        // Allow null or int
-        if (sessionId !== null && !Number.isInteger(sessionId)){
+        if (!this.validateIntOrNull(sessionId)){
             throw new Error(`Invalid sessionId: ${sessionId}`);
         }
 
@@ -21,8 +24,7 @@ module.exports = class Session{
     }
 
     setAccountId(accountId){
-        // Allow int
-        if (!Number.isInteger(accountId)){
+        if (!this.validateInt(accountId)){
             throw new Error(`Invalid accountId: ${accountId}`);
         }
 
@@ -30,8 +32,7 @@ module.exports = class Session{
     }
 
     setToken(token){
-        // Allow string
-        if (typeof(token) != typeof('') || token.length == 0){
+        if (!this.validateString(token)){
             throw new Error(`Invalid token: ${token}`);
         }
 
@@ -39,8 +40,7 @@ module.exports = class Session{
     }
 
     setExpires(expires){
-        // Allow int
-        if (!Number.isInteger(expires)){
+        if (!this.validateInt(expires)){
             throw new Error(`Invalid expires timestamp: ${expires}`);
         }
 
@@ -64,6 +64,13 @@ module.exports = class Session{
     }
 
     toString(){
-        return `Session: { sessionId: ${this.#sessionId}, accountId: ${this.#accountId}, token: ${this.#token}, expires: ${this.#expires} }`;
+        const pairs = [
+            `sessionId: ${this.#sessionId}`,
+            `accountId: ${this.#accountId}`,
+            `token: ${this.#token}`,
+            `expires: ${this.#expires}`
+        ]
+
+        return `Session: { ${pairs.join(', ')} }`;
     }
 }

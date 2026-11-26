@@ -1,10 +1,14 @@
-module.exports = class Household{
+const BaseModel = require('./baseModel');
+
+module.exports = class Household extends BaseModel{
     #householdId = null;
     #name = null;
     #accountIds = [];
     #taskIds = [];
 
     constructor(householdId, name, accountIds, taskIds){
+        super();
+        
         this.setHouseholdId(householdId);
         this.setName(name);
 
@@ -17,55 +21,60 @@ module.exports = class Household{
         }
     }
 
-    setHouseholdId(id){
-        // Allow null or int
-        if (id !== null && !Number.isInteger(id)){
-            throw new Error(`Invalid householdId: ${id}`);
+    setHouseholdId(householdId){
+        if (!this.validateIntOrNull(householdId)){
+            throw new Error(`Invalid householdId: ${householdId}`);
         }
 
-        this.#householdId = id;
+        this.#householdId = householdId;
     }
 
-    addAccountId(id){
-        // Allow int
-        if (!Number.isInteger(id)){
-            throw new Error(`Invalid accountId: ${id}`);
+    addAccountId(accountId){
+        if (!this.validateInt(accountId)){
+            throw new Error(`Invalid accountId: ${accountId}`);
         }
 
         // Check household doesn't already have this account
-        if (this.#accountIds.indexOf(id) >= 0){
-            throw new Error(`Invalid accountId, already exists: ${id}`);
+        if (this.#accountIds.indexOf(accountId) >= 0){
+            throw new Error(`Account ${accountId} is already part of household ${this.getHouseholdId()}`);
         }
 
-        this.#accountIds.push(id);
+        this.#accountIds.push(accountId);
     }
 
-    removeAccountId(id){
-        const i = this.#accountIds.indexOf(id);
+    removeAccountId(accountId){
+        const i = this.#accountIds.indexOf(accountId);
         if (i < 0){
-            throw new Error(`Account ID=${id} is not part of household ${this.getHouseholdId()}`);
+            throw new Error(`Account ${accountId} is not part of household ${this.getHouseholdId()}`);
         }
 
         this.#accountIds.splice(i, 1);
     }
 
-    addTaskId(id){
-        // Allow int
-        if (!Number.isInteger(id)){
-            throw new Error(`Invalid taskId: ${id}`);
+    addTaskId(taskId){
+        if (!this.validateInt(taskId)){
+            throw new Error(`Invalid taskId: ${taskId}`);
         }
 
-        // Make sure task isn't already in household
-        if (this.#taskIds.indexOf(id) >= 0){
-            throw new Error(`Invalid taskId, already exists: ${id}`);
+        // Check household doesn't already have this task
+        if (this.#taskIds.indexOf(taskId) >= 0){
+            throw new Error(`Task ${taskId} is already part of household ${this.getHouseholdId()}`);
         }
 
-        this.#taskIds.push(id);
+        this.#taskIds.push(taskId);
+    }
+
+    removeTaskId(taskId){
+        const i = this.#taskIds.indexOf(taskId);
+        if (i < 0){
+            throw new Error(`Task ${taskId} is not part of household ${this.getHouseholdId()}`);
+        }
+
+        this.#taskIds.splice(i, 1);
     }
 
     setName(name){
-        // Allow string
-        if (typeof(name) != typeof('') || name.length == 0){
+        if (!this.validateString(name)){
             throw new Error(`Invalid name: ${name}`);
         }
 
@@ -89,7 +98,14 @@ module.exports = class Household{
     }
 
     toString(){
-        return `Household: { householdId: ${this.#householdId}, name: ${this.#name}, accountIds: [${this.#accountIds.join(', ')}], taskIds: [${this.#taskIds.join(', ')}] }`;
+        const pairs = [
+            `householdId: ${this.#householdId}`,
+            `name: ${this.#name}`,
+            `accountIds: ${this.#accountIds.join(', ')}`,
+            `taskIds: ${this.#taskIds.join(', ')}`
+        ]
+
+        return `Household: { ${pairs.join(', ')} }`;
     }
 
     toClientObject(){
