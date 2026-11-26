@@ -1,7 +1,7 @@
 function onAddMemberFormSubmit(form){
     disableForm(form);
 
-    const email = document.getElementById('email').value;
+    const email = document.getElementById('email_input').value;
     const body = { email };
     
     postAPI(`/api/households/${HOUSEHOLD_ID}/members`, body).then(({success, data}) => {

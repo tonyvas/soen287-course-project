@@ -1,31 +1,33 @@
-#details_section table{
-    width: 100%;
-    border: 1px solid white;
-}
+#details_section{
+    table{
+        width: 100%;
+        border: 1px solid white;
+        
+        th, td{
+            box-sizing: border-box;
+            padding: 10px;
+            border: 1px solid white;
+        
+            text-align: center;
+        }
 
-#details_section table th,
-#details_section table td{
-    box-sizing: border-box;
-    padding: 10px;
-    border: 1px solid white;
-
-    text-align: center;
-}
-
-#id_col{
-    min-width: 50px;
-    width: min-content;
-}
-
-#email_col{
-    min-width: 200px;
-    width: 100%;
-}
-
-#fname_col{
-    min-width: 150px;
-}
-
-#lname_col{
-    min-width: 150px;
+        .id_col{
+            min-width: 50px;
+        }
+        
+        .email_col{
+            min-width: 250px;
+            width: 50%;
+        }
+        
+        .fname_col{
+            min-width: 100px;
+            width: 25%;
+        }
+        
+        .lname_col{
+            min-width: 100px;
+            width: 25%;
+        }
+    }
 }

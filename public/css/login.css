@@ -1,56 +1,56 @@
 #content{
     display: grid;
     grid-template-columns: 1fr 1fr;
-}
 
-section{
-    height: 100%;
-}
+    section{
+        height: 100%;
 
-form{
-    min-width: 200px;
-    width: 100%;
-    height: 100%;
+        form{
+            min-width: 200px;
+            width: 100%;
+            height: 100%;
+        
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            row-gap: 20px;
+        
+            padding: 10px;
+        }
+        
+        form .inputs{
+            width: 100%;
+        
+            display: flex;
+            flex-direction: column;
+            align-items: center;
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    row-gap: 20px;
+            label, input{
+                width: 100%;
+                max-width: 75%;
+            
+                box-sizing: border-box;
+            }
+            
+            input{
+                margin-bottom: 10px;
+            }
+        }
+        
+        form .actions{
+            width: 100%;
+        
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
 
-    padding: 10px;
-}
-
-form .inputs{
-    width: 100%;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-form .actions{
-    width: 100%;
-
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
-
-form label, form input{
-    width: 100%;
-    max-width: 75%;
-
-    box-sizing: border-box;
-}
-
-form .inputs input{
-    margin-bottom: 10px;
-}
-
-form .actions input{
-    width: 100%;
-    max-width: 50%;
+            input{
+                width: 100%;
+                max-width: 50%;
+            }
+        }   
+    }
 }

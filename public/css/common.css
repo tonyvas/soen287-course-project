@@ -31,38 +31,40 @@ header, header > div, header > div nav, footer{
 header, footer{
     min-height: 50px;
     background-color: #222;
+
+    .separator{
+        width: 5px;
+        height: 2px;
+        
+        background-color: white;
+    }
 }
 
-header .separator, footer .separator{
-    width: 5px;
-    height: 2px;
-    
-    background-color: white;
-}
 
 header{
     justify-content: center;
+
+    a{
+        color: white;
+        text-decoration: none;
+    }
+
+    a:hover, a.selected{
+        text-decoration: underline;
+    }
+
+    div{
+        min-width: 800px;
+        max-width: 75%;
+    
+        justify-content: space-between;
+
+        nav{
+            justify-content: end;
+        }
+    }
 }
 
-header a{
-    color: white;
-    text-decoration: none;
-}
-
-header a:hover, header a.selected{
-    text-decoration: underline;
-}
-
-header div{
-    min-width: 800px;
-    max-width: 75%;
-
-    justify-content: space-between;
-}
-
-header div nav{
-    justify-content: end;
-}
 
 footer{
     justify-content: center;
@@ -74,6 +76,7 @@ main{
     display: flex;
     flex-direction: column;
     align-items: center;
+
 }
 
 #content{
@@ -86,23 +89,23 @@ main{
     flex-direction: column;
     align-items: center;
     gap: 20px;
-}
 
-#content > section{
-    width: 100%;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-
-    box-sizing: border-box;
-    border-radius: 20px;
-    background-color: #222;
-    padding: 20px;
-}
-
-#content > section > h2{
-    padding: 0;
-    margin: 0;
+    & > section{
+        width: 100%;
+    
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    
+        box-sizing: border-box;
+        border-radius: 20px;
+        background-color: #222;
+        padding: 20px;
+        
+        & > h2{
+            padding: 0;
+            margin: 0;
+        }
+    }
 }

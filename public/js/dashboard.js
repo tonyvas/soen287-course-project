@@ -3,7 +3,7 @@ function onNewFormSubmit(form){
     disableForm(form);
 
     // Get form data
-    const name = document.getElementById('new_name').value;
+    const name = document.getElementById('name_input').value;
     const body = { name };
     
     // Create household

@@ -19,10 +19,10 @@
                 <h2>Make a Household</h2>
     
                 <form onsubmit="event.preventDefault(); onNewFormSubmit(this);">
-                    <label for="new_name" id="new_label">Name</label>
-                    <input type="text" id="new_name" minlength="4" placeholder="Household Name" required>
+                    <label for="name_input">Name</label>
+                    <input type="text" id="name_input" class="input" minlength="4" placeholder="Household Name" required>
     
-                    <input type="submit" id="new_button" value="Create">
+                    <input type="submit" class="submit" value="Create">
                 </form>
             </section>
     
@@ -31,9 +31,9 @@
     
                 <table>
                     <colgroup>
-                        <col id="id_col">
-                        <col id="name_col">
-                        <col id="actions_col">
+                        <col class="id_col">
+                        <col class="name_col">
+                        <col class="actions_col">
                     </colgroup>
                     <thead>
                         <tr>
