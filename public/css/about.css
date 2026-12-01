@@ -1,0 +1,8 @@
+#content > section{
+    align-items: start;
+
+    h2, h3, p{
+        margin: 0;
+        padding-bottom: 0;
+    }
+}

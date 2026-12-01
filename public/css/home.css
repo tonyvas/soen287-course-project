@@ -1,0 +1,19 @@
+#content > section{
+    align-items: start;
+    
+    h2, h3, p{
+        margin: 0;
+        padding-bottom: 0;
+    }
+}
+
+.img-block{
+    width: 100%;
+    display: flex;
+    gap: 20px;
+
+    img{
+        max-height: 100px;
+        border-radius: 20px;
+    }
+}
