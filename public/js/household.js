@@ -9,6 +9,13 @@ const PRIORITY_HIGH = 'HIGH'
 let tasks = [];
 let members = [];
 
+function clearModalForms(){
+    const forms = document.getElementById('modal_overlay').getElementsByTagName('form');
+    for (let form of forms){
+        form.reset();
+    }
+}
+
 function showModal(id){
     hideModals();
 
@@ -29,6 +36,7 @@ function hideModals(){
 }
 
 function onAddTaskButtonClick(){
+    clearModalForms();
     showModal('new_task_modal');
 
     const assignedMemberSelect = document.getElementById('new_task_assigned');
@@ -45,6 +53,7 @@ function onAddTaskButtonClick(){
 }
 
 function onEditTaskButtonClick(task){
+    clearModalForms();
     showModal('edit_task_modal');
 
     document.getElementById('edit_task_id').value = task.taskId;
