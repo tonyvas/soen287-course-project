@@ -1,8 +1,8 @@
 const sessionController = require('../storage/controllers/SessionController');
 
 async function createSession(account){
-    // 1 hour
-    const SESSION_DURATION = 3600 * 1000;
+    // 24 hours
+    const SESSION_DURATION = 24 * 3600 * 1000;
 
     const token = generateToken();
     const accountId = account.getAccountId();
