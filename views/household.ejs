@@ -18,7 +18,24 @@
             <section id="task_section">
                 <h2>Tasks</h2>
     
-                
+                <button onclick="onAddTaskButtonClick();">Add Task</button>
+
+                <div id="tasks">
+                    <section>
+                        <h3>Not Started</h3>
+                        <div id="tasks_not_started"></div>
+                    </section>
+
+                    <section>
+                        <h3>In Progress</h3>
+                        <div id="tasks_in_progress"></div>
+                    </section>
+
+                    <section>
+                        <h3>Completed</h3>
+                        <div id="tasks_completed"></div>
+                    </section>
+                </div>
             </section>
     
             <section id="member_section">
@@ -53,6 +70,96 @@
             </section>
         </div>
     </main>
+
+    <div id="modal_overlay" class="hidden">
+        <div id="new_task_modal" class="hidden">
+            <h1>Create Task</h1>
+
+            <form onsubmit="event.preventDefault(); onAddTaskFormSubmit(this);">
+                <div class="inputs">
+                    <div class="input">
+                        <label for="new_task_title">Title</label>
+                        <input type="text" id="new_task_title" required>
+                    </div>
+
+                    <div class="input">
+                        <label for="new_task_description">Description</label>
+                        <input type="text" id="new_task_description">
+                    </div>
+
+                    <div class="input">
+                        <label for="new_task_assigned">Assigned Member</label>
+                        <select id="new_task_assigned" required></select>
+                    </div>
+
+                    <div class="input">
+                        <label for="new_task_priority">Priority</label>
+                        <select id="new_task_priority" required>
+                            <option value="LOW" selected>Low</option>
+                            <option value="MEDIUM">Medium</option>
+                            <option value="HIGH">High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <input type="submit" value="Add">
+                    <input type="reset" value="Cancel" onclick="hideModals();">
+                </div>
+            </form>
+        </div>
+
+        <div id="edit_task_modal" class="hidden">
+            <h1>Edit Task</h1>
+
+            <form onsubmit="event.preventDefault(); onEditTaskFormSubmit(this);">
+                <div class="inputs">
+                    <div class="input">
+                        <label for="edit_task_id">Task ID</label>
+                        <input type="number" id="edit_task_id" required disabled>
+                    </div>
+
+                    <div class="input">
+                        <label for="edit_task_title">Title</label>
+                        <input type="text" id="edit_task_title" required>
+                    </div>
+
+                    <div class="input">
+                        <label for="edit_task_description">Description</label>
+                        <input type="text" id="edit_task_description">
+                    </div>
+
+                    <div class="input">
+                        <label for="edit_task_assigned">Assigned Member</label>
+                        <select id="edit_task_assigned" required></select>
+                    </div>
+
+                    <div class="input">
+                        <label for="edit_task_priority">Priority</label>
+                        <select id="edit_task_priority" required>
+                            <option value="LOW">Low</option>
+                            <option value="MEDIUM">Medium</option>
+                            <option value="HIGH">High</option>
+                        </select>
+                    </div>
+
+                    <div class="input">
+                        <label for="edit_task_status">Status</label>
+                        <select id="edit_task_status" required>
+                            <option value="NOT_STARTED">Not Started</option>
+                            <option value="IN_PROGRESS">In Progress</option>
+                            <option value="COMPLETED">Completed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <input type="submit" value="Update">
+                    <input type="reset" value="Cancel" onclick="hideModals();">
+                </div>
+            </form>
+        </div>
+    </div>
 
     <%- include('partials/footer') %>
 

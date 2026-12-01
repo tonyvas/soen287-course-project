@@ -13,8 +13,8 @@ const PRIORITIES = {
 }
 
 module.exports = class Task extends BaseModel{
-    STATUS = STATUSES;
-    PRIORITY = PRIORITIES;
+    static STATUS = STATUSES;
+    static PRIORITY = PRIORITIES;
 
     #taskId = null;
     #creatorAccountId = null;
@@ -141,32 +141,22 @@ module.exports = class Task extends BaseModel{
             assignedAccountId: this.getAssignedAccountId(),
             title: this.getTitle(),
             description: this.getDescription(),
-            status: null,
-            priority: null,
+            statusKey: null,
+            priorityKey: null,
         }
 
-        switch (this.#status) {
-            case STATUSES.NOT_STARTED:
-                obj.status = 'NOT_STARTED'
+        for (let key in STATUSES){
+            if (this.#status == STATUSES[key]){
+                obj.statusKey = key;
                 break;
-            case STATUSES.IN_PROGRESS:
-                obj.status = 'IN_PROGRESS'
-                break;
-            case STATUSES.COMPLETED:
-                obj.status = 'COMPLETED'
-                break;
+            }
         }
 
-        switch (this.#priority) {
-            case PRIORITIES.LOW:
-                obj.priority = 'LOW'
+        for (let key in PRIORITIES){
+            if (this.#priority == PRIORITIES[key]){
+                obj.priorityKey = key;
                 break;
-            case PRIORITIES.MEDIUM:
-                obj.priority = 'MEDIUM'
-                break;
-            case PRIORITIES.HIGH:
-                obj.priority = 'HIGH'
-                break;
+            }
         }
 
         return obj;

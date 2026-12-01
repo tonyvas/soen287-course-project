@@ -5,6 +5,9 @@ const Task = require('../models/task');
 const STORAGE_KEY = 'tasks';
 
 class TaskController extends BaseController{
+    STATUS = Task.STATUS;
+    PRIORITY = Task.PRIORITY;
+    
     #nextTaskId = null;
 
     constructor(){
@@ -101,6 +104,20 @@ class TaskController extends BaseController{
         const object = this.#toObject(task);
 
         return super.saveObject(key, object);
+    }
+
+    async deleteTask(task){
+        if (task.getTaskId() === null){
+            // If not in storage, nothing to do
+            return;
+        }
+
+        // Get key and delete object
+        const key = this.#toKey(task.getTaskId());
+        await super.deleteObject(key);
+
+        // If success, unset ID
+        task.setTaskId(null);
     }
 }
 

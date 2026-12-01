@@ -6,6 +6,7 @@ const authService = require('../services/auth.service');
 const accountService = require('../services/account.service');
 const sessionService = require('../services/session.service');
 const householdService = require('../services/household.service');
+const taskService = require('../services/task.service');
 
 // Send data as JSON response
 function sendResponse(res, data, status=200, success=null){
@@ -30,6 +31,10 @@ function ensureAuthenticated(req){
 }
 
 const router = express.Router();
+
+// ####################
+// ### ACCOUNT AUTH ###
+// ####################
 
 router.post('/sign-up', async (req, res) => {
     // Get data
@@ -95,6 +100,10 @@ router.post('/sign-out', async (req, res) => {
     return sendResponse(res, null);
 });
 
+// ##################
+// ### HOUSEHOLDS ###
+// ##################
+
 // Get list of households accessible to user
 // Requires auth
 router.get('/households', async (req, res) => {
@@ -143,6 +152,10 @@ router.delete('/households/:id', async (req, res) => {
     await householdService.deleteHousehold(household);
     return sendResponse(res, null);
 });
+
+// #########################
+// ### HOUSEHOLD MEMBERS ###
+// #########################
 
 // Get list of members in household
 // Requires auth
@@ -219,6 +232,140 @@ router.delete('/households/:hid/members/:aid', async (req, res) => {
 
     await householdService.removeHouseholdMemberById(household, accountId);
 
+    return sendResponse(res, {});
+});
+
+// #######################
+// ### HOUSEHOLD TASKS ###
+// #######################
+
+// Get list of tasks in household
+// Requires auth
+router.get('/households/:hid/tasks', async (req, res) => {
+    ensureAuthenticated(req);
+
+    // Get data
+    const account = req.locals.account;
+    const householdId = Number.parseInt(req.params.hid);
+
+    // Get household, make sure user has access to it
+    const household = await householdService.getHouseholdById(householdId);
+    if (household.getAccountIds().indexOf(account.getAccountId()) < 0){
+        throw new HTTPErrors.UnauthorizedError(`You do not have access to household ${householdId}!`);
+    }
+
+    const tasks = await householdService.getHouseholdTasks(household);
+    return sendResponse(res, {
+        tasks: tasks.map(task => task.toClientObject())
+    });
+});
+
+// Add task to household
+// Requires auth
+router.post('/households/:hid/tasks', async (req, res) => {
+    ensureAuthenticated(req);
+
+    // Get data
+    const account = req.locals.account;
+    const householdId = Number.parseInt(req.params.hid);
+
+    const assignedAccountId = Number.parseInt(req.body['assignedAccountId']);
+    const { title, description, priorityKey } = req.body;
+
+    // Get household and its members
+    const household = await householdService.getHouseholdById(householdId);
+    const householdMemberIds = household.getAccountIds();
+    
+    // Make sure user has access to it
+    if (householdMemberIds.indexOf(account.getAccountId()) < 0){
+        throw new HTTPErrors.UnauthorizedError(`You do not have access to household ${householdId}!`);
+    }
+
+    // Make sure assigned user is part of household
+    if (householdMemberIds.indexOf(assignedAccountId) < 0){
+        throw new HTTPErrors.UnauthorizedError(`Assigned member ${assignedAccountId} is not part of household ${householdId}!`);
+    }
+
+    const task = await taskService.createTask(
+        household, account.getAccountId(), assignedAccountId,
+        title, description, priorityKey
+    );
+
+    return sendResponse(res, {task: task.toClientObject()});
+});
+
+// Update task in household
+// Requires auth
+router.put('/households/:hid/tasks/:tid', async (req, res) => {
+    ensureAuthenticated(req);
+
+    // Get data
+    const account = req.locals.account;
+    const householdId = Number.parseInt(req.params.hid);
+    const taskId = Number.parseInt(req.params.tid);
+
+    const assignedAccountId = 'assignedAccountId' in req.body ? Number.parseInt(req.body['assignedAccountId']) : null;
+    const title = req.body.title || null;
+    const description = req.body.description || null;
+    const priorityKey = req.body.priorityKey || null;
+    const statusKey = req.body.statusKey || null;
+
+    // Get household and its members
+    const household = await householdService.getHouseholdById(householdId);
+    const householdMemberIds = household.getAccountIds();
+    
+    // Make sure user has access to it
+    if (householdMemberIds.indexOf(account.getAccountId()) < 0){
+        throw new HTTPErrors.UnauthorizedError(`You do not have access to household ${householdId}!`);
+    }
+
+    // Make sure task is part of household
+    if (household.getTaskIds().indexOf(taskId) < 0){
+        throw new HTTPErrors.BadRequestError(`Task ${taskId} is not part of household ${householdId}!`);
+    }
+
+    // Make sure assigned user is part of household if needed
+    if ( assignedAccountId !== null && householdMemberIds.indexOf(assignedAccountId) < 0){
+        throw new HTTPErrors.UnauthorizedError(`Assigned member ${assignedAccountId} is not part of household ${householdId}!`);
+    }
+
+    const task = await taskService.getTaskById(taskId);
+    if (!task){
+        throw new HTTPErrors.InternalServerError(`Could not get task ${taskId}!`);
+    }
+
+    await taskService.updateTask(task, assignedAccountId, title, description, priorityKey, statusKey);
+
+    return sendResponse(res, {task: task.toClientObject()});
+});
+
+// Remove task from household
+// Requires auth
+router.delete('/households/:hid/tasks/:tid', async (req, res) => {
+    ensureAuthenticated(req);
+
+    // Get data
+    const account = req.locals.account;
+    const householdId = Number.parseInt(req.params.hid);
+    const taskId = Number.parseInt(req.params.tid);
+
+    // Get household, make sure user has access to it
+    const household = await householdService.getHouseholdById(householdId);
+    if (household.getAccountIds().indexOf(account.getAccountId()) < 0){
+        throw new HTTPErrors.UnauthorizedError(`You do not have access to household ${householdId}!`);
+    }
+
+    // Make sure task is actually part of household
+    if (household.getTaskIds().indexOf(taskId) < 0){
+        throw new HTTPErrors.BadRequestError(`Task is not part of household!`);
+    }
+
+    const task = await taskService.getTaskById(taskId);
+    if (!task){
+        throw new HTTPErrors.NotFoundError(`Could not find task ${taskId}!`);
+    }
+
+    await taskService.deleteTask(household, task);
     return sendResponse(res, {});
 });
 
