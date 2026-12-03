@@ -13,7 +13,7 @@ module.exports = class BaseController{
         try {
             // Make storage directory if needed
             if (!fs.existsSync(this.#dataDirpath)){
-                fs.mkdirSync(this.#dataDirpath);
+                fs.mkdirSync(this.#dataDirpath, {recursive: true});
             }
         } catch (error) {
             throw new Error(`Failed to creating storage directory: ${error.message}`);
